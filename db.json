@@ -1,0 +1,35 @@
+{
+  "beats": [
+    { "id": 1, "title": "MIDNIGHT HAZE",  "genre": "trap",    "bpm": 140, "key": "Am", "price": 29,  "duration": 192, "plays": 15420, "created": "2025-12-01", "status": "published", "desc": "Dark atmospheric trap with heavy 808s and ethereal pads." },
+    { "id": 2, "title": "CITY LIGHTS",    "genre": "drill",   "bpm": 145, "key": "Cm", "price": 39,  "duration": 178, "plays": 12300, "created": "2025-11-15", "status": "published", "desc": "Hard-hitting drill beat with sliding hi-hats and cinematic strings." },
+    { "id": 3, "title": "VELVET",         "genre": "rNb",     "bpm": 90,  "key": "Fm", "price": 29,  "duration": 204, "plays": 8920,  "created": "2025-10-20", "status": "published", "desc": "Smooth R&B groove with warm bass and lush chords." },
+    { "id": 4, "title": "OLD SOUL",       "genre": "boom-bap","bpm": 95,  "key": "Dm", "price": 19,  "duration": 210, "plays": 6750,  "created": "2026-01-05", "status": "published", "desc": "Classic boom bap with chopped samples and dusty drums." },
+    { "id": 5, "title": "RAINY DAY",      "genre": "lo-fi",   "bpm": 80,  "key": "G",  "price": 19,  "duration": 165, "plays": 11400, "created": "2025-09-10", "status": "published", "desc": "Chill lo-fi beat with vinyl crackle and mellow keys." },
+    { "id": 6, "title": "NEON DREAMS",    "genre": "pop",     "bpm": 128, "key": "Ebm","price": 39,  "duration": 185, "plays": 9800,  "created": "2025-12-20", "status": "published", "desc": "Radio-ready pop beat with bright synths and driving drums." },
+    { "id": 7, "title": "THUNDER",        "genre": "trap",    "bpm": 150, "key": "Abm","price": 49,  "duration": 196, "plays": 21000, "created": "2026-02-01", "status": "published", "desc": "Festival-ready trap banger with massive 808s." },
+    { "id": 8, "title": "GLIDE",          "genre": "rNb",     "bpm": 87,  "key": "Bm", "price": 29,  "duration": 200, "plays": 5400,  "created": "2026-01-18", "status": "published", "desc": "Sultry R&B with electric piano and soft groove." },
+    { "id": 9, "title": "BLOCK PARTY",    "genre": "boom-bap","bpm": 100, "key": "E",  "price": 19,  "duration": 188, "plays": 7200,  "created": "2025-11-28", "status": "published", "desc": "High-energy boom bap with funk samples and crisp snares." },
+    { "id": 10,"title": "FROST",          "genre": "drill",   "bpm": 142, "key": "Gm", "price": 39,  "duration": 174, "plays": 16300, "created": "2025-10-05", "status": "published", "desc": "Dark drill with haunting melodies and hard 808s." },
+    { "id": 11,"title": "CHILL WAVES",    "genre": "lo-fi",   "bpm": 78,  "key": "A",  "price": 19,  "duration": 220, "plays": 8700,  "created": "2026-02-10", "status": "published", "desc": "Dreamy lo-fi with ocean ambience and jazzy chords." },
+    { "id": 12,"title": "STARLIGHT",      "genre": "pop",     "bpm": 130, "key": "C#m","price": 29,  "duration": 190, "plays": 11100, "created": "2025-12-15", "status": "published", "desc": "Uplifting pop beat with arpeggiated synths and punchy drums." },
+    { "id": 13,"title": "ECHOES",         "genre": "trap",    "bpm": 138, "key": "Fm", "price": 35,  "duration": 185, "plays": 4300,  "created": "2026-03-01", "status": "draft",    "desc": "Experimental trap with reversed samples and heavy sub." },
+    { "id": 14,"title": "MOONLIGHT",      "genre": "rNb",     "bpm": 92,  "key": "Cm", "price": 25,  "duration": 198, "plays": 2900,  "created": "2026-03-05", "status": "draft",    "desc": "Late night R&B with ambient textures and soft drums." }
+  ],
+  "users": [
+    { "id": 1, "name": "Alex Producer", "email": "alex@thyme.io", "password": "pass123", "joined": "2025-06-15" },
+    { "id": 2, "name": "Demo User", "email": "demo@thyme.io", "password": "demo123", "joined": "2026-03-01" }
+  ],
+  "orders": [
+    { "id": "ORD-001", "userId": 1, "date": "2026-03-10", "items": [1, 2], "total": 68, "status": "completed" },
+    { "id": "ORD-002", "userId": 1, "date": "2026-04-22", "items": [3], "total": 29, "status": "completed" },
+    { "id": "ORD-003", "userId": 1, "date": "2026-05-01", "items": [6], "total": 39, "status": "processing" }
+  ],
+  "carts": {
+    "1": [1, 3],
+    "2": []
+  },
+  "favorites": {
+    "1": [5, 7],
+    "2": []
+  }
+}

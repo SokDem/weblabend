@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHECKOUT — THYME</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="edge-glow" aria-hidden="true"></div>
+
+  <div class="leaf leaf--tl" aria-hidden="true"><img src="assets/leaf.svg" alt="" width="180" height="180"></div>
+  <div class="leaf leaf--br" aria-hidden="true"><img src="assets/leaf.svg" alt="" width="220" height="220"></div>
+  <div class="leaf leaf--tr" aria-hidden="true"><img src="assets/leaf.svg" alt="" width="120" height="120"></div>
+  <div class="leaf leaf--bl" aria-hidden="true"><img src="assets/leaf.svg" alt="" width="150" height="150"></div>
+  <div class="leaf leaf--center" aria-hidden="true"><img src="assets/leaf.svg" alt="" width="110" height="110"></div>
+  <div class="leaf leaf--bottom-left" aria-hidden="true"><img src="assets/leaf.svg" alt="" width="130" height="130"></div>
+
+  <header class="header" role="banner">
+    <div class="container header__inner">
+      <a href="index.html" class="logo"><span class="logo__mark">&#9835;</span><span class="logo__text">THYME</span></a>
+      <nav class="nav" role="navigation">
+        <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">HOME</a></li>
+          <li><a href="catalog.html" class="nav__link">BEATS</a></li>
+          <li><a href="cart.html" class="nav__link">CART</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <a href="login.html" class="nav__link" id="js-signin" style="font-size:0.78rem;font-weight:600;letter-spacing:1.5px;color:var(--text-secondary)">SIGN IN</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <div class="breadcrumbs"><a href="index.html">HOME</a> <span>/</span> <a href="cart.html">CART</a> <span>/</span> <span>CHECKOUT</span></div>
+      <div class="section__header">
+        <span class="section__tag">PAYMENT</span>
+        <h2 class="section__title">CHECKOUT <span class="accent">//</span></h2>
+      </div>
+      <div id="checkout-content"></div>
+    </div>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container footer__inner">
+      <div class="footer__brand"><a href="index.html" class="logo"><span class="logo__mark">&#9835;</span><span class="logo__text">THYME</span></a><p>Digital audio marketplace.</p></div>
+      <div class="footer__nav"><h4>NAVIGATION</h4><ul><li><a href="catalog.html">Beats</a></li><li><a href="cart.html">Cart</a></li></ul></div>
+      <div class="footer__nav"><h4>LEGAL</h4><ul><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li></ul></div>
+      <div class="footer__nav"><h4>CONNECT</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">Twitter</a></li></ul></div>
+    </div>
+    <div class="footer__bottom"><div class="container"><p>&copy; 2026 THYME.</p></div></div>
+  </footer>
+
+  <div class="toast" id="toast" role="alert" aria-live="assertive"></div>
+
+  <script src="js/store.js?v=2"></script>
+  <script src="js/shared.js?v=2"></script>
+  <script>
+    var container = document.getElementById('checkout-content');
+
+    window.StoreReady(function () {
+      var user = window.Store.getSession();
+      if (!user) {
+        container.innerHTML = '<div class="cart-page__empty"><h3>Sign in to checkout</h3><p><a href="login.html" class="btn btn--primary">SIGN IN</a></p></div>';
+        return;
+      }
+
+      var cart = window.Store.getCart(user.id);
+      if (!cart.length) {
+        container.innerHTML = '<div class="cart-page__empty"><h3>Nothing to checkout</h3><p>Your cart is empty.</p><a href="catalog.html" class="btn btn--primary">BROWSE BEATS</a></div>';
+        return;
+      }
+
+      var total = 0;
+      var itemsHtml = '';
+      cart.forEach(function (beatId) {
+        var beat = window.Store.getBeat(beatId);
+        if (beat) { total += beat.price; itemsHtml += '<div class="cart-page__summary-row"><span>' + beat.title + '</span><span>$' + beat.price + '</span></div>'; }
+      });
+
+      container.innerHTML =
+        '<div class="checkout-grid">' +
+        '<div class="checkout-form glass-card">' +
+        '<h3 style="font-size:0.9rem;font-weight:700;letter-spacing:2px;color:var(--lavender);margin-bottom:20px">PAYMENT DETAILS</h3>' +
+        '<div class="form__group"><label class="form__label">FULL NAME</label><input class="form__input" value="' + user.name + '" id="co-name"></div>' +
+        '<div class="form__group"><label class="form__label">EMAIL</label><input class="form__input" type="email" value="' + user.email + '" id="co-email"></div>' +
+        '<div class="form__row"><div class="form__group"><label class="form__label">CARD NUMBER</label><input class="form__input" placeholder="4242 4242 4242 4242" id="co-card"></div></div>' +
+        '<div class="form__row"><div class="form__group"><label class="form__label">EXPIRY</label><input class="form__input" placeholder="MM/YY" id="co-expiry"></div>' +
+        '<div class="form__group"><label class="form__label">CVC</label><input class="form__input" placeholder="123" id="co-cvc"></div></div>' +
+        '<button class="btn btn--primary" id="place-order-btn" style="width:100%;margin-top:8px">PLACE ORDER — $' + total + '</button>' +
+        '<p style="font-size:0.75rem;color:var(--text-muted);text-align:center;margin-top:8px">Your payment is secure. No real charges will be made.</p></div>' +
+        '<div class="checkout-summary"><h3>ORDER SUMMARY</h3>' + itemsHtml +
+        '<div class="cart-page__summary-row total"><span>Total</span><span>$' + total + '</span></div></div></div>';
+
+      document.getElementById('place-order-btn').addEventListener('click', function () {
+        var name = document.getElementById('co-name').value.trim();
+        var email = document.getElementById('co-email').value.trim();
+        if (!name || !email) { window.showToast('Please fill in all required fields', 'error'); return; }
+
+        var items = cart.slice();
+        var order = {
+          id: window.Store.nextOrderId(),
+          userId: user.id,
+          date: new Date().toISOString().slice(0, 10),
+          items: items,
+          total: total,
+          status: 'processing'
+        };
+        window.Store.addOrder(order);
+        window.Store.clearCart(user.id);
+        window.dispatchEvent(new CustomEvent('db-updated'));
+
+        container.innerHTML =
+          '<div class="checkout-success">' +
+          '<div class="checkout-success__icon">&#10004;&#65039;</div>' +
+          '<h2>Order Placed!</h2>' +
+          '<p>Thank you, ' + name + '! Check your email at <strong>' + email + '</strong> for download links.</p>' +
+          '<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">' +
+          '<a href="account.html" class="btn btn--primary">VIEW ORDERS</a>' +
+          '<a href="catalog.html" class="btn btn--glass">CONTINUE SHOPPING</a></div></div>';
+        window.showToast('Order placed!', 'success');
+      });
+    });
+  </script>
+</body>
+</html>

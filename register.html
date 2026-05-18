@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REGISTER — THYME</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="edge-glow" aria-hidden="true"></div>
+
+  <div class="leaf leaf--tl" aria-hidden="true"><img src="assets/leaf.svg" alt="" width="180" height="180"></div>
+  <div class="leaf leaf--tr" aria-hidden="true"><img src="assets/leaf.svg" alt="" width="140" height="140"></div>
+  <div class="leaf leaf--bl" aria-hidden="true"><img src="assets/leaf.svg" alt="" width="200" height="200"></div>
+  <div class="leaf leaf--br" aria-hidden="true"><img src="assets/leaf.svg" alt="" width="250" height="250"></div>
+  <div class="leaf leaf--center" aria-hidden="true"><img src="assets/leaf.svg" alt="" width="120" height="120"></div>
+  <div class="leaf leaf--bottom-left" aria-hidden="true"><img src="assets/leaf.svg" alt="" width="140" height="140"></div>
+
+  <header class="header" role="banner">
+    <div class="container header__inner">
+      <a href="index.html" class="logo"><span class="logo__mark">&#9835;</span><span class="logo__text">THYME</span></a>
+      <nav class="nav" role="navigation">
+        <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">HOME</a></li>
+          <li><a href="catalog.html" class="nav__link">BEATS</a></li>
+          <li><a href="cart.html" class="nav__link">CART</a></li>
+          <li><a href="about.html" class="nav__link">ABOUT</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <a href="login.html" class="nav__link" id="js-signin" style="font-size:0.78rem;font-weight:600;letter-spacing:1.5px;color:var(--text-secondary)">SIGN IN</a>
+        <button class="cart-btn" aria-label="Cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-btn__count" id="cart-count" aria-live="polite">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-card glass-card">
+      <h2>CREATE ACCOUNT</h2>
+      <p>Join the <strong>THYME</strong> community</p>
+      <form id="register-form" novalidate>
+        <div class="form__group">
+          <label for="reg-name" class="form__label">NAME</label>
+          <input type="text" id="reg-name" class="form__input" placeholder="Your name" required>
+          <span class="form__error" role="alert"></span>
+        </div>
+        <div class="form__group">
+          <label for="reg-email" class="form__label">EMAIL</label>
+          <input type="email" id="reg-email" class="form__input" placeholder="your@email.com" required>
+          <span class="form__error" role="alert"></span>
+        </div>
+        <div class="form__group">
+          <label for="reg-password" class="form__label">PASSWORD</label>
+          <input type="password" id="reg-password" class="form__input" placeholder="Create a password" required>
+          <span class="form__error" role="alert"></span>
+        </div>
+        <div class="form__group">
+          <label for="reg-confirm" class="form__label">CONFIRM PASSWORD</label>
+          <input type="password" id="reg-confirm" class="form__input" placeholder="Confirm password" required>
+          <span class="form__error" role="alert"></span>
+        </div>
+        <button type="submit" class="btn btn--primary">CREATE ACCOUNT</button>
+      </form>
+      <div class="auth-card__footer">
+        Already have an account? <a href="login.html">Sign in</a>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="alert" aria-live="assertive"></div>
+
+  <script src="js/store.js?v=2"></script>
+  <script src="js/shared.js?v=2"></script>
+  <script>
+    document.getElementById('register-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('reg-name');
+      var email = document.getElementById('reg-email');
+      var pass = document.getElementById('reg-password');
+      var confirm = document.getElementById('reg-confirm');
+
+      [name, email, pass, confirm].forEach(function (el) { el.classList.remove('error'); });
+      document.querySelectorAll('.form__error').forEach(function (el) { el.textContent = ''; });
+
+      if (!name.value.trim()) { name.classList.add('error'); name.parentElement.querySelector('.form__error').textContent = 'Enter your name'; return; }
+      if (!email.value.trim()) { email.classList.add('error'); email.parentElement.querySelector('.form__error').textContent = 'Enter your email'; return; }
+      if (!pass.value.trim() || pass.value.length < 4) { pass.classList.add('error'); pass.parentElement.querySelector('.form__error').textContent = 'Password must be at least 4 characters'; return; }
+      if (pass.value !== confirm.value) { confirm.classList.add('error'); confirm.parentElement.querySelector('.form__error').textContent = 'Passwords do not match'; return; }
+
+      window.StoreReady(function () {
+        var existing = window.Store.getUserByEmail(email.value.trim());
+        if (existing) {
+          email.classList.add('error');
+          email.parentElement.querySelector('.form__error').textContent = 'Email already registered';
+          return;
+        }
+        var user = window.Store.registerUser(name.value.trim(), email.value.trim(), pass.value);
+        if (user) {
+          window.Store.setSession(user.id);
+          window.location.href = 'account.html';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

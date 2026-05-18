@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CART — THYME</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="edge-glow" aria-hidden="true"></div>
+
+  <div class="leaf leaf--tl" aria-hidden="true"><img src="assets/leaf.svg" alt="" width="200" height="200"></div>
+  <div class="leaf leaf--br" aria-hidden="true"><img src="assets/leaf.svg" alt="" width="250" height="250"></div>
+  <div class="leaf leaf--tr" aria-hidden="true"><img src="assets/leaf.svg" alt="" width="130" height="130"></div>
+  <div class="leaf leaf--bl" aria-hidden="true"><img src="assets/leaf.svg" alt="" width="170" height="170"></div>
+  <div class="leaf leaf--center" aria-hidden="true"><img src="assets/leaf.svg" alt="" width="110" height="110"></div>
+  <div class="leaf leaf--bottom-left" aria-hidden="true"><img src="assets/leaf.svg" alt="" width="140" height="140"></div>
+
+  <header class="header" role="banner">
+    <div class="container header__inner">
+      <a href="index.html" class="logo"><span class="logo__mark">&#9835;</span><span class="logo__text">THYME</span></a>
+      <nav class="nav" role="navigation">
+        <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">HOME</a></li>
+          <li><a href="catalog.html" class="nav__link">BEATS</a></li>
+          <li><a href="cart.html" class="nav__link">CART</a></li>
+          <li><a href="about.html" class="nav__link">ABOUT</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <a href="login.html" class="nav__link" id="js-signin" style="font-size:0.78rem;font-weight:600;letter-spacing:1.5px;color:var(--text-secondary)">SIGN IN</a>
+        <button class="cart-btn" aria-label="Cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-btn__count" id="cart-count" aria-live="polite">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <div class="breadcrumbs"><a href="index.html">HOME</a> <span>/</span> <span>CART</span></div>
+      <div class="section__header">
+        <span class="section__tag">YOUR CART</span>
+        <h2 class="section__title">CART <span class="accent">//</span></h2>
+      </div>
+      <div id="cart-page-content"></div>
+    </div>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container footer__inner">
+      <div class="footer__brand"><a href="index.html" class="logo"><span class="logo__mark">&#9835;</span><span class="logo__text">THYME</span></a><p>Digital audio marketplace.</p></div>
+      <div class="footer__nav"><h4>NAVIGATION</h4><ul><li><a href="catalog.html">Beats</a></li><li><a href="about.html">About</a></li></ul></div>
+      <div class="footer__nav"><h4>LEGAL</h4><ul><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li></ul></div>
+      <div class="footer__nav"><h4>CONNECT</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">Twitter</a></li></ul></div>
+    </div>
+    <div class="footer__bottom"><div class="container"><p>&copy; 2026 THYME.</p></div></div>
+  </footer>
+
+  <div class="toast" id="toast" role="alert" aria-live="assertive"></div>
+
+  <script src="js/store.js?v=2"></script>
+  <script src="js/shared.js?v=2"></script>
+  <script>
+    var container = document.getElementById('cart-page-content');
+
+    function renderCart() {
+      window.StoreReady(function () {
+        var user = window.Store.getSession();
+        if (!user) {
+          container.innerHTML =
+            '<div class="cart-page__empty">' +
+            '<div class="cart-page__empty-icon">&#128722;</div>' +
+            '<h3>Sign in to view your cart</h3>' +
+            '<p>Please sign in or create an account to manage your beats.</p>' +
+            '<a href="login.html" class="btn btn--primary">SIGN IN</a>' +
+            '<a href="register.html" class="btn btn--glass" style="margin-left:8px">REGISTER</a></div>';
+          return;
+        }
+        var cart = window.Store.getCart(user.id);
+        if (!cart.length) {
+          container.innerHTML =
+            '<div class="cart-page__empty">' +
+            '<div class="cart-page__empty-icon">&#128722;</div>' +
+            '<h3>Your cart is empty</h3>' +
+            '<p>Browse our catalog and add some beats to get started.</p>' +
+            '<a href="catalog.html" class="btn btn--primary">BROWSE BEATS</a></div>';
+          return;
+        }
+        var total = 0;
+        var itemsHtml = '';
+        cart.forEach(function (beatId) {
+          var beat = window.Store.getBeat(beatId);
+          if (!beat) return;
+          total += beat.price;
+          itemsHtml +=
+            '<div class="cart-page__item" data-id="' + beat.id + '">' +
+            '<div class="cart-page__cover">&#9835;</div>' +
+            '<div><div class="cart-page__item-title">' + beat.title + '</div><div class="cart-page__item-meta">' + beat.genre.toUpperCase() + ' &middot; ' + beat.bpm + ' BPM</div></div>' +
+            '<div class="cart-page__item-price">$' + beat.price + '</div>' +
+            '<div class="cart-page__item-price-mobile">$' + beat.price + '</div>' +
+            '<button class="cart-page__item-remove" data-id="' + beat.id + '" aria-label="Remove">&times;</button></div>';
+        });
+        var subtotal = total;
+        var grandTotal = total;
+        container.innerHTML =
+          '<div class="cart-page">' +
+          '<div class="cart-page__list">' + itemsHtml + '</div>' +
+          '<div class="cart-page__summary">' +
+          '<h3>ORDER SUMMARY</h3>' +
+          '<div class="cart-page__summary-row"><span>Subtotal</span><span>$' + subtotal + '</span></div>' +
+          '<div class="cart-page__summary-row total"><span>Total</span><span>$' + grandTotal + '</span></div>' +
+          '<a href="checkout.html" class="btn btn--primary" style="width:100%;margin-top:16px">PROCEED TO CHECKOUT</a>' +
+          '<a href="catalog.html" class="btn btn--glass" style="width:100%;margin-top:8px">CONTINUE SHOPPING</a></div></div>';
+        container.querySelectorAll('.cart-page__item-remove').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = parseInt(btn.dataset.id);
+            window.Store.removeFromCart(user.id, id);
+            window.dispatchEvent(new CustomEvent('db-updated'));
+            renderCart();
+            window.showToast('Removed from cart', 'error');
+          });
+        });
+      });
+    }
+    renderCart();
+    window.addEventListener('db-updated', renderCart);
+  </script>
+</body>
+</html>

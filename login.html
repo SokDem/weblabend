@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIGN IN — THYME</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="edge-glow" aria-hidden="true"></div>
+
+  <div class="leaf leaf--tl" aria-hidden="true"><img src="assets/leaf.svg" alt="" width="180" height="180"></div>
+  <div class="leaf leaf--tr" aria-hidden="true"><img src="assets/leaf.svg" alt="" width="140" height="140"></div>
+  <div class="leaf leaf--bl" aria-hidden="true"><img src="assets/leaf.svg" alt="" width="200" height="200"></div>
+  <div class="leaf leaf--br" aria-hidden="true"><img src="assets/leaf.svg" alt="" width="250" height="250"></div>
+  <div class="leaf leaf--center" aria-hidden="true"><img src="assets/leaf.svg" alt="" width="120" height="120"></div>
+  <div class="leaf leaf--top-right" aria-hidden="true"><img src="assets/leaf.svg" alt="" width="100" height="100"></div>
+
+  <header class="header" role="banner">
+    <div class="container header__inner">
+      <a href="index.html" class="logo"><span class="logo__mark">&#9835;</span><span class="logo__text">THYME</span></a>
+      <nav class="nav" role="navigation">
+        <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">HOME</a></li>
+          <li><a href="catalog.html" class="nav__link">BEATS</a></li>
+          <li><a href="cart.html" class="nav__link">CART</a></li>
+          <li><a href="about.html" class="nav__link">ABOUT</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <a href="login.html" class="nav__link" id="js-signin" style="font-size:0.78rem;font-weight:600;letter-spacing:1.5px;color:var(--text-secondary)">SIGN IN</a>
+        <button class="cart-btn" aria-label="Cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-btn__count" id="cart-count" aria-live="polite">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-card glass-card">
+      <h2>SIGN IN</h2>
+      <p>Welcome back to <strong>THYME</strong></p>
+      <form id="login-form" novalidate>
+        <div class="form__group">
+          <label for="login-email" class="form__label">EMAIL</label>
+          <input type="email" id="login-email" class="form__input" placeholder="your@email.com" required>
+          <span class="form__error" role="alert"></span>
+        </div>
+        <div class="form__group">
+          <label for="login-password" class="form__label">PASSWORD</label>
+          <input type="password" id="login-password" class="form__input" placeholder="Enter password" required>
+          <span class="form__error" role="alert"></span>
+        </div>
+        <button type="submit" class="btn btn--primary">SIGN IN</button>
+      </form>
+      <div class="auth-card__footer">
+        Don't have an account? <a href="register.html">Register</a>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="alert" aria-live="assertive"></div>
+
+  <script src="js/store.js?v=2"></script>
+  <script src="js/shared.js?v=2"></script>
+  <script>
+    document.getElementById('login-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = document.getElementById('login-email');
+      var pass = document.getElementById('login-password');
+
+      [email, pass].forEach(function (el) { el.classList.remove('error'); });
+      document.querySelectorAll('.form__error').forEach(function (el) { el.textContent = ''; });
+
+      if (!email.value.trim()) { email.classList.add('error'); email.parentElement.querySelector('.form__error').textContent = 'Enter your email'; return; }
+      if (!pass.value.trim()) { pass.classList.add('error'); pass.parentElement.querySelector('.form__error').textContent = 'Enter your password'; return; }
+
+      window.StoreReady(function () {
+        var user = window.Store.authUser(email.value.trim(), pass.value);
+        if (user) {
+          window.Store.setSession(user.id);
+          window.location.href = 'account.html';
+        } else {
+          email.classList.add('error');
+          pass.classList.add('error');
+          email.parentElement.querySelector('.form__error').textContent = 'Invalid email or password';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
